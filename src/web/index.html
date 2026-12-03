@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIXEL REVIVAL</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <div class="screen" id="screen">
+        <canvas id="game" width="320" height="240" aria-label="Pixel Revival game board"></canvas>
+        <canvas id="hires" aria-hidden="true"></canvas>
+      </div>
+      <p id="status" role="status"></p>
+      <div class="controls" role="group" aria-label="Audio controls">
+        <button id="mute" type="button" aria-pressed="false">SOUND: ON (M)</button>
+        <button id="music" type="button" aria-pressed="false">MUSIC: ON (N)</button>
+        <label class="volume" for="music-volume">MUSIC VOLUME
+          <input id="music-volume" type="range" min="0" max="100" step="5" value="50" aria-valuetext="50 percent">
+          <output id="music-volume-text" for="music-volume">50%</output>
+        </label>
+      </div>
+    </section>
+    <aside class="proof" aria-label="Assembly Proof">
+      <h2>ASSEMBLY PROOF</h2>
+      <p>All gameplay runs inside <code>engine.wasm</code>, assembled from hand-written WAT. This page only sends keys to it, reads its memory and draws.</p>
+      <dl id="proof-rows"></dl>
+      <p class="keys">Move: arrows or A D &middot; Start/launch: Space or Enter &middot; Pause: P or Esc</p>
+    </aside>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
